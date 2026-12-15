@@ -10,15 +10,15 @@ Train a CNN on a laptop, export quantized weights and biases, implement inferenc
 
 ## Project Roadmap
 
-| Week | Primary implementation | 
-| :--- | :--- | :--- |
-| 01 | Verilog, MAC, RAM, FSM, Python neuron | 
-| 02 | Train and evaluate MNIST CNN | 
-| 03 | Quantization and integer-only CNN inference | 
-| 04 | RTL arithmetic, convolution and pooling modules | 
-| 05 | Dense layer, memory and full CNN controller | 
-| 06 | Complete accelerator verification and FPGA synthesis | 
-| 07 | Physical FPGA integration and live digit recognition |
+| Week | Primary implementation 
+| :--- | :--- 
+| 01 | Verilog, MAC, RAM, FSM, Python neuron 
+| 02 | Train and evaluate MNIST CNN
+| 03 | Quantization and integer-only CNN inference 
+| 04 | RTL arithmetic, convolution and pooling modules
+| 05 | Dense layer, memory and full CNN controller
+| 06 | Complete accelerator verification and FPGA synthesis
+| 07 | Physical FPGA integration and live digit recognition
 
 
 ## Repository Structure
