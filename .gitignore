@@ -1,0 +1,7 @@
+*.vvp
+*_sim
+a.out
+__pycache__/
+.venv/
+.vscode/
+*.pyc
