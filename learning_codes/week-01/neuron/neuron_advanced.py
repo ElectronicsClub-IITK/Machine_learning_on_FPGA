@@ -303,7 +303,7 @@ plt.show()
 # of the parameter updates during gradient descent.
 
 # Interestingly, both weights became almost equal after training,
-# This reflects the fact that both "LEARNING RATE" AND "EPOCH" inputs are equally important
+# It's due to the fact that both x1 nd x2 inputs are equally important
 # in determining the output of an AND gate.
 
 # However, we cannot conclude that increasing the learning rate
