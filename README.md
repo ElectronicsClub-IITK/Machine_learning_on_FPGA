@@ -22,10 +22,9 @@ Train a CNN on a laptop, export quantized weights and biases, implement inferenc
 
 ## Repository Structure
 
-- `learning/` — Weekly learning sessions and implementations.
+- `learning_codes/` — Weekly learning sessions and implementations.
 - `assignments/` — Progressive hardware and software assignments.
 - `final_project/` — MNIST CNN accelerator.
-- `docs/` — Architecture, reports and documentation.
 
 ## Tools and Technologies
 
