@@ -1,3 +1,3 @@
 # Documentation
 
-Weekly reports and attendance
+Weekly assignments and attendance/scores
