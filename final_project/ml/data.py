@@ -30,5 +30,5 @@ for i in range(5):
     axes[i].axis("off")
 
 plt.tight_layout()
-plt.savefig("ml/mnist_samples.png")
+plt.savefig("final_project/ml/mnist_samples.png")
 plt.show()
