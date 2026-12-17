@@ -35,4 +35,12 @@ Verilog · Python · PyTorch (planned) · Icarus Verilog · GTKWave · FPGA
 
 Week 1 — Digital logic fundamentals and introductory neural network implementations.
 
-**Status:** Under development.
+## MNIST Dataset
+
+The MNIST dataset consists of 70,000 grayscale handwritten digit images of size 28 × 28 pixels.
+
+- Training samples: 60,000
+- Testing samples: 10,000
+- Classes: 10 (digits 0–9)
+
+![MNIST Samples](final_project/ml/mnist_samples.png)
