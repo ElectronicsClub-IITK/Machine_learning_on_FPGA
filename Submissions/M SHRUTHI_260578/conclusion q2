@@ -1,0 +1,7 @@
+Conclusion
+
+In this assignment, I implemented a simple two-input, single-output neuron using Verilog. I used fixed-point representation for the inputs, weights and bias. The neuron multiplies the inputs with their weights, adds the bias and passes the result through a hard sigmoid activation function.
+
+I used the same weights and bias from my trained Python model. I also tested the Verilog code with different input values and compared its outputs with the Python results.
+
+Both outputs were almost the same, with only small differences due to fixed-point calculations. Through this assignment, I understood how a basic neural network neuron works and how its operations can be implemented in hardware using Verilog.
