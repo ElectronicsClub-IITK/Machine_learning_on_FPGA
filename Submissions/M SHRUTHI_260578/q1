@@ -1,0 +1,245 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# =====================================================
+# 1. XOR TRAINING DATASET
+# =====================================================
+
+# Two inputs and one expected output
+
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+], dtype=float)
+
+Y = np.array([
+    [0],
+    [1],
+    [1],
+    [0]
+], dtype=float)
+
+
+# =====================================================
+# 2. NETWORK ARCHITECTURE
+# =====================================================
+
+# Input layer  : 2 neurons
+# Hidden layer : 2 neurons
+# Output layer : 1 neuron
+
+INPUT_NEURONS = 2
+HIDDEN_NEURONS = 2
+OUTPUT_NEURONS = 1
+
+print("Network Architecture: 2 - 2 - 1")
+print("Hidden activation: Sigmoid")
+print("Output activation: Sigmoid")
+print("Loss function: Mean Squared Error")
+print("Training algorithm: Batch Gradient Descent")
+
+
+# =====================================================
+# 3. SIGMOID ACTIVATION FUNCTION
+# =====================================================
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+
+# Derivative of sigmoid using its output
+
+def sigmoid_derivative(y):
+    return y * (1 - y)
+
+
+# =====================================================
+# 4. INITIALIZE WEIGHTS AND BIASES
+# =====================================================
+
+# Random initialization for weights
+# Fixed random seed ensures reproducible results
+
+np.random.seed(42)
+
+W1 = np.random.randn(INPUT_NEURONS, HIDDEN_NEURONS)
+b1 = np.zeros((1, HIDDEN_NEURONS))
+
+W2 = np.random.randn(HIDDEN_NEURONS, OUTPUT_NEURONS)
+b2 = np.zeros((1, OUTPUT_NEURONS))
+
+# Learning rate and training iterations
+
+learning_rate = 1.0
+epochs = 20000
+
+loss_history = []
+
+
+# =====================================================
+# 5. TRAINING THE NEURAL NETWORK
+# =====================================================
+
+for epoch in range(epochs):
+
+    # ---------------- FORWARD PROPAGATION ----------------
+
+    # Input layer to hidden layer
+
+    Z1 = np.dot(X, W1) + b1
+    A1 = sigmoid(Z1)
+
+    # Hidden layer to output layer
+
+    Z2 = np.dot(A1, W2) + b2
+    A2 = sigmoid(Z2)
+
+    # A2 contains the predicted outputs
+
+    # ---------------- LOSS CALCULATION ----------------
+
+    # Mean Squared Error
+
+    loss = np.mean((A2 - Y) ** 2)
+
+    loss_history.append(loss)
+
+    # ---------------- BACKPROPAGATION ----------------
+
+    # Number of training samples
+
+    m = X.shape[0]
+
+    # Gradient at output layer
+
+    dZ2 = (2 / m) * (A2 - Y) * sigmoid_derivative(A2)
+
+    dW2 = np.dot(A1.T, dZ2)
+    db2 = np.sum(dZ2, axis=0, keepdims=True)
+
+    # Gradient at hidden layer
+
+    dA1 = np.dot(dZ2, W2.T)
+
+    dZ1 = dA1 * sigmoid_derivative(A1)
+
+    dW1 = np.dot(X.T, dZ1)
+    db1 = np.sum(dZ1, axis=0, keepdims=True)
+
+    # ---------------- GRADIENT DESCENT ----------------
+
+    W2 = W2 - learning_rate * dW2
+    b2 = b2 - learning_rate * db2
+
+    W1 = W1 - learning_rate * dW1
+    b1 = b1 - learning_rate * db1
+
+
+# =====================================================
+# 6. DISPLAY FINAL LEARNED WEIGHTS AND BIASES
+# =====================================================
+
+print("\n========== FINAL LEARNED PARAMETERS ==========")
+
+print("\nInput-to-Hidden Weights (W1):")
+print(W1)
+
+print("\nHidden Layer Biases (b1):")
+print(b1)
+
+print("\nHidden-to-Output Weights (W2):")
+print(W2)
+
+print("\nOutput Layer Bias (b2):")
+print(b2)
+
+
+# =====================================================
+# 7. LOSS VS TRAINING ITERATIONS
+# =====================================================
+
+plt.plot(loss_history)
+
+plt.xlabel("Training Iterations")
+plt.ylabel("Mean Squared Error (MSE)")
+plt.title("XOR Neural Network - Training Loss")
+
+plt.grid()
+plt.show()
+
+
+# =====================================================
+# 8. PREDICTIONS AFTER TRAINING
+# =====================================================
+
+print("\n========== PREDICTIONS AFTER TRAINING ==========")
+
+# Forward propagation using trained parameters
+
+Z1 = np.dot(X, W1) + b1
+A1 = sigmoid(Z1)
+
+Z2 = np.dot(A1, W2) + b2
+predictions = sigmoid(Z2)
+
+for i in range(len(X)):
+
+    predicted_value = predictions[i, 0]
+
+    predicted_class = 1 if predicted_value >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Prediction:", round(predicted_value, 4),
+        "Class:", predicted_class,
+        "Expected:", int(Y[i, 0])
+    )
+
+
+# =====================================================
+# 9. SOFTWARE INFERENCE USING FIXED WEIGHTS
+# =====================================================
+
+# Save copies of the learned parameters.
+# These parameters will remain unchanged during inference.
+
+W1_fixed = W1.copy()
+b1_fixed = b1.copy()
+
+W2_fixed = W2.copy()
+b2_fixed = b2.copy()
+
+
+def inference(input_data):
+
+    # No training or parameter updates take place here.
+
+    hidden_input = np.dot(input_data, W1_fixed) + b1_fixed
+
+    hidden_output = sigmoid(hidden_input)
+
+    output_input = np.dot(hidden_output, W2_fixed) + b2_fixed
+
+    output = sigmoid(output_input)
+
+    return output
+
+
+print("\n========== SOFTWARE INFERENCE ==========")
+
+for i in range(len(X)):
+
+    result = inference(X[i:i+1])
+
+    predicted_class = 1 if result[0, 0] >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Inference Output:", round(result[0, 0], 4),
+        "Predicted Class:", predicted_class
+    )
+
+print("\nInference completed using fixed trained weights.")
