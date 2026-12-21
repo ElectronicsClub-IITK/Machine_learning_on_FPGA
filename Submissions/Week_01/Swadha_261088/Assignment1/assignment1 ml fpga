@@ -1,0 +1,58 @@
+import numpy as np
+
+# dataset
+X = np.array([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
+Y = np.array([[0.], [1.], [1.], [0.]])
+
+rng = np.random.default_rng(42)
+W1 = rng.normal(0, 1, (2, 4))
+b1 = np.zeros((1, 4))
+W2 = rng.normal(0, 1, (4, 1))
+b2 = np.zeros((1, 1))
+
+lr = 0.5
+epochs = 10000
+losses = []
+
+
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+for epoch in range(epochs):
+    # forward
+    z1 = X @ W1 + b1
+    h = np.tanh(z1)
+    z2 = h @ W2 + b2
+    y_hat = sigmoid(z2)
+
+    eps = 1e-7
+    loss = -np.mean(Y * np.log(y_hat + eps) + (1 - Y)
+                    * np.log(1 - y_hat + eps))
+    losses.append(loss)
+
+    # back
+    dz2 = (y_hat - Y) / len(X)
+    dW2 = h.T @ dz2
+    db2 = np.sum(dz2, axis=0, keepdims=True)
+
+    dh = dz2 @ W2.T
+    dz1 = dh * (1.0 - h ** 2)
+    dW1 = X.T @ dz1
+    db1 = np.sum(dz1, axis=0, keepdims=True)
+
+    # update
+    W2 -= lr * dW2
+    b2 -= lr * db2
+    W1 -= lr * dW1
+    b1 -= lr * db1
+
+print(f"Initial loss: {losses[0]:.4f} -> Final loss: {losses[-1]:.4f}")
+print("Predictions:\n", np.round(y_hat, 4))
+print("W1:\n", W1, "\nb1:\n", b1)
+print("W2:\n", W2, "\nb2:\n", b2)
+
+
+def predict_fixed(x_vec, W1, b1, W2, b2):
+    h_vec = np.tanh(x_vec @ W1 + b1)
+    return sigmoid(h_vec @ W2 + b2)
